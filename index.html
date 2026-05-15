@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ReplyFlow AI — Every reply matters</title>
+<meta name="description" content="ReplyFlow AI organizes, generates and optimizes your conversations automatically." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Loading screen -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">
+      <span class="rf-mark"></span>
+      <span>ReplyFlow</span>
+    </div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+</div>
+
+<!-- Custom cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- Mouse glow -->
+<div class="mouse-glow"></div>
+
+<!-- Animated mesh + grid + particles -->
+<div class="bg-mesh"></div>
+<div class="bg-grid"></div>
+<canvas id="particles"></canvas>
+<div class="floating-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div class="noise"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#" class="brand">
+    <span class="rf-mark"></span>
+    <span>ReplyFlow<span class="brand-ai">.ai</span></span>
+  </a>
+  <nav class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#features">Features</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="btn-ghost" id="openCmd"><kbd>⌘</kbd><kbd>K</kbd></button>
+    <a href="#pricing" class="btn-primary">Get started</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="badge reveal"><span class="dot"></span> Trusted by 12,000+ creators worldwide</div>
+    <h1 class="reveal">
+      Every missed reply<br/>
+      is a <span class="grad">lost customer.</span>
+    </h1>
+    <p class="sub reveal">
+      ReplyFlow AI organizes, generates and optimizes your conversations automatically — across Instagram, WhatsApp, TikTok and email.
+    </p>
+    <div class="hero-cta reveal">
+      <a href="#pricing" class="btn-primary big">Start free <span class="arr">→</span></a>
+      <a href="#dashboard" class="btn-glass big">Watch demo</a>
+    </div>
+    <div class="stats reveal">
+      <div><b data-count="12450">0</b><span>Creators</span></div>
+      <div><b data-count="3200000">0</b><span>Replies sent</span></div>
+      <div><b data-count="92">0</b><span>% faster response</span></div>
+      <div><b data-count="48">0</b><span>Integrations</span></div>
+    </div>
+
+    <!-- Hero mockup -->
+    <div class="hero-mock reveal">
+      <div class="mock-glow"></div>
+      <div class="mock-window">
+        <div class="mock-top">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <div class="mock-url">app.replyflow.ai / inbox</div>
+        </div>
+        <div class="mock-body">
+          <aside class="mock-side">
+            <div class="side-brand"><span class="rf-mark small"></span> ReplyFlow</div>
+            <ul>
+              <li class="active">⌂ Inbox <em>24</em></li>
+              <li>✦ AI Replies</li>
+              <li>◎ Leads</li>
+              <li>▲ Analytics</li>
+              <li>⏱ Automations</li>
+              <li>☷ Templates</li>
+              <li>♡ Audience</li>
+            </ul>
+            <div class="side-foot">
+              <div class="avatar"></div>
+              <div><b>Alex Carter</b><span>Pro plan</span></div>
+            </div>
+          </aside>
+          <main class="mock-main">
+            <div class="mock-head">
+              <div>
+                <h4>Unified Inbox</h4>
+                <p>AI is handling 18 conversations right now</p>
+              </div>
+              <div class="head-actions">
+                <span class="chip live"><i></i> Live</span>
+                <span class="chip">All channels ▾</span>
+              </div>
+            </div>
+            <div class="mock-grid">
+              <div class="msg-card">
+                <div class="msg-head"><b>@sarah.k</b><span>Instagram · 2m</span></div>
+                <p>Hey! Is the launch bundle still available?</p>
+                <div class="ai-reply"><span class="ai-tag">AI</span> Yes, it's live until Friday — want me to send the link?</div>
+              </div>
+              <div class="msg-card">
+                <div class="msg-head"><b>+44 7700 ···</b><span>WhatsApp · 5m</span></div>
+                <p>How long is shipping to UK?</p>
+                <div class="ai-reply"><span class="ai-tag">AI</span> Standard delivery is 3–5 business days.</div>
+              </div>
+              <div class="msg-card highlight">
+                <div class="msg-head"><b>marco_dsgn</b><span>TikTok · just now</span></div>
+                <p>Loved your last video. Do you take 1:1 clients?</p>
+                <div class="ai-reply typing"><span class="ai-tag">AI</span> <i>Drafting reply<span class="dots"><span></span><span></span><span></span></span></i></div>
+              </div>
+              <div class="chart-card">
+                <div class="chart-head"><span>Replies this week</span><b>+38%</b></div>
+                <svg viewBox="0 0 300 90" class="spark">
+                  <defs>
+                    <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0" stop-color="#fff" stop-opacity=".5"/>
+                      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 70 L30 60 L60 65 L90 40 L120 50 L150 30 L180 35 L210 18 L240 25 L270 10 L300 15 L300 90 L0 90 Z" fill="url(#g1)"/>
+                  <path d="M0 70 L30 60 L60 65 L90 40 L120 50 L150 30 L180 35 L210 18 L240 25 L270 10 L300 15" fill="none" stroke="#fff" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div class="lead-card">
+                <div class="lead-head"><span>Hot leads</span><b class="pulse-dot"></b></div>
+                <ul>
+                  <li><span class="ldot hot"></span>Sarah K. <em>92</em></li>
+                  <li><span class="ldot warm"></span>Marco D. <em>78</em></li>
+                  <li><span class="ldot warm"></span>James L. <em>71</em></li>
+                  <li><span class="ldot cold"></span>Nina P. <em>44</em></li>
+                </ul>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <div class="logos reveal">
+      <span>As featured in</span>
+      <div class="logos-row">
+        <b>NORTHWAVE</b><b>LUMEN</b><b>FRAMECO</b><b>PIXEL/LAB</b><b>OBSIDIAN</b><b>HALO·UI</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section" id="problem">
+  <div class="section-head reveal">
+    <span class="kicker">The Problem</span>
+    <h2>Your inbox is on <span class="grad">fire.</span></h2>
+    <p>Every minute you wait, a customer moves on. Mentions pile up. DMs get buried. Leads go cold.</p>
+  </div>
+  <div class="problem-grid">
+    <div class="prob-card reveal">
+      <div class="prob-head"><span class="ig"></span> Instagram DMs</div>
+      <div class="bubble">Hi! Still selling the course?</div>
+      <div class="bubble">Hello?? 👀</div>
+      <div class="bubble unread">3 new messages</div>
+      <div class="badge-warn">12h without reply</div>
+    </div>
+    <div class="prob-card reveal">
+      <div class="prob-head"><span class="wa"></span> WhatsApp</div>
+      <div class="bubble">Can I get a quote?</div>
+      <div class="bubble">Need this today!</div>
+      <div class="bubble unread">8 unread</div>
+      <div class="badge-warn">Lead lost</div>
+    </div>
+    <div class="prob-card reveal">
+      <div class="prob-head"><span class="ml"></span> Email</div>
+      <div class="bubble">Partnership proposal</div>
+      <div class="bubble">Re: invoice #284</div>
+      <div class="bubble unread">142 unread</div>
+      <div class="badge-warn">Inbox zero: never</div>
+    </div>
+    <div class="prob-card reveal">
+      <div class="prob-head"><span class="cm"></span> Comments</div>
+      <div class="bubble">Where can I buy this?</div>
+      <div class="bubble">Link please 🙏</div>
+      <div class="bubble unread">+47 today</div>
+      <div class="badge-warn">Conversion lost</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section" id="solution">
+  <div class="section-head reveal">
+    <span class="kicker">The Solution</span>
+    <h2>One inbox. <span class="grad">Infinite intelligence.</span></h2>
+    <p>ReplyFlow listens, prioritizes, drafts and learns — so you only step in when it actually matters.</p>
+  </div>
+
+  <div class="solution-grid">
+    <div class="sol-feature reveal">
+      <div class="sol-icon">✦</div>
+      <h4>Smart AI replies</h4>
+      <p>Context-aware drafts in your tone, ready in under 1 second.</p>
+    </div>
+    <div class="sol-feature reveal">
+      <div class="sol-icon">◎</div>
+      <h4>Lead scoring</h4>
+      <p>Hot, warm, cold — automatically. Never miss a buyer again.</p>
+    </div>
+    <div class="sol-feature reveal">
+      <div class="sol-icon">▲</div>
+      <h4>Real-time analytics</h4>
+      <p>Response time, conversion, sentiment — all in one view.</p>
+    </div>
+    <div class="sol-feature reveal">
+      <div class="sol-icon">⏱</div>
+      <h4>Auto follow-ups</h4>
+      <p>Gentle nudges that recover up to 38% of forgotten leads.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-head reveal">
+    <span class="kicker">Features</span>
+    <h2>Built for creators<br/>who <span class="grad">ship every day.</span></h2>
+  </div>
+  <div class="features-grid">
+    <article class="feat reveal"><div class="ficon">⚡</div><h5>AI Replies</h5><p>Generate responses tuned to your voice across every channel.</p></article>
+    <article class="feat reveal"><div class="ficon">◎</div><h5>Smart Lead Sorting</h5><p>Auto-tag conversations by intent, value and urgency.</p></article>
+    <article class="feat reveal"><div class="ficon">☷</div><h5>Response Templates</h5><p>Reusable snippets with dynamic variables and tone presets.</p></article>
+    <article class="feat reveal"><div class="ficon">⌘</div><h5>Auto-priority Inbox</h5><p>Money first. Noise last. Always.</p></article>
+    <article class="feat reveal"><div class="ficon">♡</div><h5>Sentiment Analysis</h5><p>Detect frustration before it becomes churn.</p></article>
+    <article class="feat reveal"><div class="ficon">⇆</div><h5>Quick Replies</h5><p>One-tap answers powered by your past conversations.</p></article>
+    <article class="feat reveal"><div class="ficon">★</div><h5>Engagement Score</h5><p>Know exactly which followers are ready to buy.</p></article>
+    <article class="feat reveal"><div class="ficon">⌬</div><h5>Creator CRM</h5><p>Treat every fan like a VIP, automatically.</p></article>
+    <article class="feat reveal"><div class="ficon">⟳</div><h5>Auto Follow-up</h5><p>Polite, timely, on-brand — never pushy.</p></article>
+    <article class="feat reveal"><div class="ficon">◔</div><h5>Smart Reminders</h5><p>The right nudge at the right moment.</p></article>
+  </div>
+</section>
+
+<!-- DASHBOARD DEMO -->
+<section class="section" id="dashboard">
+  <div class="section-head reveal">
+    <span class="kicker">Live Demo</span>
+    <h2>Watch ReplyFlow<br/><span class="grad">work in real time.</span></h2>
+  </div>
+
+  <div class="dash reveal">
+    <aside class="dash-side">
+      <div class="side-brand"><span class="rf-mark small"></span> ReplyFlow</div>
+      <ul>
+        <li class="active">⌂ Inbox <em id="inboxCount">24</em></li>
+        <li>✦ AI Replies</li>
+        <li>◎ Leads</li>
+        <li>▲ Analytics</li>
+        <li>⏱ Automations</li>
+        <li>☷ Templates</li>
+        <li>⌘ Shortcuts</li>
+      </ul>
+      <div class="side-foot">
+        <div class="avatar"></div>
+        <div><b>Alex Carter</b><span>Pro plan</span></div>
+      </div>
+    </aside>
+    <main class="dash-main">
+      <div class="dash-row">
+        <div class="kpi"><span>Open conversations</span><b id="kpi1">24</b><i class="up">+12%</i></div>
+        <div class="kpi"><span>Avg. response</span><b id="kpi2">42s</b><i class="up">−63%</i></div>
+        <div class="kpi"><span>Leads converted</span><b id="kpi3">187</b><i class="up">+38%</i></div>
+        <div class="kpi"><span>AI drafts today</span><b id="kpi4">412</b><i class="up">+21%</i></div>
+      </div>
+      <div class="dash-row two">
+        <div class="dash-card chart-big">
+          <div class="chart-head"><span>Conversations · last 7 days</span><b>+38%</b></div>
+          <svg viewBox="0 0 600 180" class="big-spark">
+            <defs>
+              <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 140 L50 120 L100 130 L150 90 L200 100 L250 60 L300 70 L350 40 L400 55 L450 25 L500 35 L550 10 L600 20 L600 180 L0 180 Z" fill="url(#g2)"/>
+            <path d="M0 140 L50 120 L100 130 L150 90 L200 100 L250 60 L300 70 L350 40 L400 55 L450 25 L500 35 L550 10 L600 20" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="dash-card feed">
+          <div class="chart-head"><span>Live activity</span><span class="chip live"><i></i> Live</span></div>
+          <ul id="feed">
+            <li><b>AI</b> replied to <em>@sarah.k</em><span>just now</span></li>
+            <li><b>Lead</b> Marco D. moved to <em>Hot</em><span>1m ago</span></li>
+            <li><b>Email</b> follow-up sent to <em>nina@studio.io</em><span>2m ago</span></li>
+            <li><b>Tag</b> "pricing" added to 4 conversations<span>3m ago</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="dash-row two">
+        <div class="dash-card inbox-mini">
+          <div class="chart-head"><span>Inbox</span><span class="chip">All ▾</span></div>
+          <div class="msg-row"><div class="avatar sm"></div><div><b>Sarah K.</b><span>Hey! Is the launch bundle still available?</span></div><em>2m</em></div>
+          <div class="msg-row"><div class="avatar sm"></div><div><b>Marco D.</b><span>Loved your last video. Do you take 1:1 clients?</span></div><em>5m</em></div>
+          <div class="msg-row"><div class="avatar sm"></div><div><b>James L.</b><span>Quick question about pricing tiers</span></div><em>8m</em></div>
+          <div class="msg-row"><div class="avatar sm"></div><div><b>Nina P.</b><span>Can you send the invoice again?</span></div><em>14m</em></div>
+        </div>
+        <div class="dash-card automations">
+          <div class="chart-head"><span>Automations</span><span class="chip on">● ON</span></div>
+          <div class="auto-row"><span>Welcome new follower</span><div class="switch on"><i></i></div></div>
+          <div class="auto-row"><span>Reply to pricing question</span><div class="switch on"><i></i></div></div>
+          <div class="auto-row"><span>Follow-up after 24h</span><div class="switch on"><i></i></div></div>
+          <div class="auto-row"><span>Tag "hot lead" if interested</span><div class="switch"><i></i></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="section-head reveal">
+    <span class="kicker">Pricing</span>
+    <h2>Simple plans. <span class="grad">Serious results.</span></h2>
+    <p>Start free. Upgrade when ReplyFlow has already paid for itself.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price reveal">
+      <h6>Starter</h6>
+      <div class="amount"><span>$</span>0<small>/mo</small></div>
+      <p class="muted">For creators just getting started.</p>
+      <ul>
+        <li>500 AI replies / month</li>
+        <li>2 connected channels</li>
+        <li>Basic analytics</li>
+        <li>Community support</li>
+      </ul>
+      <button class="btn-glass full">Start free</button>
+    </div>
+    <div class="price featured reveal">
+      <span class="ribbon">Most popular</span>
+      <h6>Creator Pro</h6>
+      <div class="amount"><span>$</span>29<small>/mo</small></div>
+      <p class="muted">Everything you need to scale conversations.</p>
+      <ul>
+        <li>Unlimited AI replies</li>
+        <li>All channels (IG, WA, TikTok, Email)</li>
+        <li>Lead scoring + CRM</li>
+        <li>Automations & follow-ups</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="btn-primary full">Get Creator Pro</button>
+    </div>
+    <div class="price reveal">
+      <h6>Agency</h6>
+      <div class="amount"><span>$</span>99<small>/mo</small></div>
+      <p class="muted">Manage multiple brands at scale.</p>
+      <ul>
+        <li>10 workspaces</li>
+        <li>Team seats & roles</li>
+        <li>Custom AI training</li>
+        <li>API access</li>
+        <li>Dedicated success manager</li>
+      </ul>
+      <button class="btn-glass full">Talk to sales</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="section-head reveal">
+    <span class="kicker">Loved by creators</span>
+    <h2>Words from <span class="grad">real users.</span></h2>
+  </div>
+  <div class="testimonials">
+    <figure class="t reveal">
+      <p>"I recovered $4,200 in lost sales the first week. ReplyFlow literally pays for my studio rent now."</p>
+      <figcaption><div class="avatar"></div><div><b>Lara Mendes</b><span>Creator · 240K followers</span></div></figcaption>
+    </figure>
+    <figure class="t reveal">
+      <p>"It feels illegal how good the AI is at copying my tone. My DMs went from chaos to a calm, beautiful inbox."</p>
+      <figcaption><div class="avatar"></div><div><b>Daniel Cho</b><span>Designer & founder</span></div></figcaption>
+    </figure>
+    <figure class="t reveal">
+      <p>"We replaced 3 tools and 2 part-time VAs. Our agency response time dropped from 6h to 40 seconds."</p>
+      <figcaption><div class="avatar"></div><div><b>Priya Anand</b><span>Agency owner</span></div></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-head reveal">
+    <span class="kicker">FAQ</span>
+    <h2>Questions, <span class="grad">answered.</span></h2>
+  </div>
+  <div class="faq">
+    <details class="reveal" open><summary>Does ReplyFlow really sound like me?</summary><p>Yes. The AI learns your tone from your last 200 conversations and adapts in under a day.</p></details>
+    <details class="reveal"><summary>Which platforms are supported?</summary><p>Instagram DMs & comments, WhatsApp Business, TikTok, Email (Gmail / Outlook), with more coming.</p></details>
+    <details class="reveal"><summary>Is my data safe?</summary><p>End-to-end encrypted. We never train public models on your data. SOC 2 in progress.</p></details>
+    <details class="reveal"><summary>Can I edit AI replies before sending?</summary><p>Always. You stay in control — AI just removes the friction.</p></details>
+    <details class="reveal"><summary>Is there a free trial?</summary><p>Yes — Starter is free forever, and Pro has a 14-day trial, no card required.</p></details>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <div class="cta-inner reveal">
+    <h2>Stop losing customers to <span class="grad">slow replies.</span></h2>
+    <p>Join 12,000+ creators using ReplyFlow to turn conversations into revenue.</p>
+    <div class="hero-cta center">
+      <a class="btn-primary big" href="#">Start free <span class="arr">→</span></a>
+      <a class="btn-glass big" href="#dashboard">See dashboard</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="foot-cols">
+    <div>
+      <a class="brand" href="#"><span class="rf-mark"></span> ReplyFlow<span class="brand-ai">.ai</span></a>
+      <p class="muted small">© 2026 ReplyFlow Labs. All rights reserved.</p>
+    </div>
+    <div>
+      <h6>Product</h6>
+      <a>Features</a><a>Pricing</a><a>Changelog</a><a>Roadmap</a>
+    </div>
+    <div>
+      <h6>Company</h6>
+      <a>About</a><a>Careers</a><a>Press</a><a>Contact</a>
+    </div>
+    <div>
+      <h6>Legal</h6>
+      <a>Privacy</a><a>Terms</a><a>Security</a><a>DPA</a>
+    </div>
+  </div>
+  <div class="foot-bar">
+    <span>Designed in the dark.</span>
+    <span>Made for creators.</span>
+  </div>
+</footer>
+
+<!-- Command palette -->
+<div class="cmd-overlay" id="cmd">
+  <div class="cmd-box">
+    <div class="cmd-input">
+      <span>⌘</span>
+      <input placeholder="Type a command or search…" />
+      <kbd>esc</kbd>
+    </div>
+    <ul class="cmd-list">
+      <li><span>↗</span> Open Inbox <kbd>I</kbd></li>
+      <li><span>✦</span> Generate AI reply <kbd>R</kbd></li>
+      <li><span>◎</span> View hot leads <kbd>L</kbd></li>
+      <li><span>▲</span> Open analytics <kbd>A</kbd></li>
+      <li><span>⏱</span> New automation <kbd>N</kbd></li>
+      <li><span>☷</span> Manage templates <kbd>T</kbd></li>
+    </ul>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
